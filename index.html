@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Paste Helper — Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117; color: #c9d1d9;
+      display: flex; flex-direction: column; align-items: center;
+      min-height: 100vh; padding: 40px 20px;
+    }
+    h1 {
+      font-size: 24px; margin-bottom: 8px; color: #58a6ff;
+    }
+    .subtitle {
+      color: #8b949e; margin-bottom: 32px; font-size: 14px;
+    }
+    .demo-box {
+      width: 100%; max-width: 680px;
+      border: 1px solid #30363d; border-radius: 8px;
+      padding: 24px; background: #161b22;
+      margin-bottom: 24px;
+    }
+    .demo-box h2 {
+      font-size: 16px; margin-bottom: 12px; color: #f0f6fc;
+    }
+    textarea {
+      width: 100%; height: 200px; padding: 12px;
+      background: #0d1117; color: #c9d1d9;
+      border: 1px solid #30363d; border-radius: 6px;
+      font-size: 14px; font-family: monospace;
+      resize: vertical;
+    }
+    textarea.blocked {
+      border-color: #f85149;
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px;
+      border-radius: 12px; font-size: 11px; margin-left: 8px;
+      background: #f8514933; color: #f85149;
+    }
+    .badge.on { background: #3fb95033; color: #3fb950; }
+    button {
+      padding: 8px 16px; border-radius: 6px; border: 1px solid #30363d;
+      background: #21262d; color: #c9d1d9; cursor: pointer;
+      font-size: 13px; margin-right: 8px; margin-top: 8px;
+    }
+    button:hover { background: #30363d; }
+    button.primary { background: #238636; border-color: #2ea043; color: #fff; }
+    button.primary:hover { background: #2ea043; }
+    .steps {
+      width: 100%; max-width: 680px;
+    }
+    .steps ol { padding-left: 20px; color: #8b949e; line-height: 2; }
+    .steps code {
+      background: #21262d; padding: 2px 6px; border-radius: 4px;
+      font-size: 13px; color: #f0f6fc;
+    }
+    .footer {
+      margin-top: 40px; text-align: center; color: #484f58; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔓 Web Paste Helper</h1>
+  <p class="subtitle">测试页面 — 下面的输入框已禁用粘贴和右键</p>
+
+  <div class="demo-box">
+    <h2>📝 作业提交框 <span class="badge">粘贴已禁用</span></h2>
+    <textarea
+      id="demo-textarea"
+      class="blocked"
+      placeholder="试试 Ctrl+V ...你无法粘贴到这里"
+    ></textarea>
+    <p style="margin-top:8px;font-size:12px;color:#f85149;">
+      ⛔ 此输入框已禁用：粘贴 / 右键 / Ctrl+V
+    </p>
+  </div>
+
+  <div class="steps">
+    <h2 style="font-size:16px;color:#f0f6fc;margin-bottom:12px;">📖 测试步骤</h2>
+    <ol>
+      <li>先试试在这个输入框里 <code>Ctrl+V</code> → 被拦截</li>
+      <li>按 <code>F12</code> → Console → 粘贴脚本 → 回车</li>
+      <li>在 Console 里输入 <code>fillText()</code> → 回车</li>
+      <li>回来看这个输入框 → ✅ 文章已填入</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <a href="https://github.com" style="color:#58a6ff;">GitHub</a> · MIT License
+  </div>
+
+  <!-- 模拟粘贴拦截 -->
+  <script>
+    const textarea = document.getElementById('demo-textarea');
+    textarea.addEventListener('paste', e => {
+      e.preventDefault();
+      alert('⛔ 此网站禁止粘贴！');
+    });
+    textarea.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      alert('⛔ 此网站禁止右键！');
+    });
+    textarea.addEventListener('copy', e => e.preventDefault());
+    textarea.addEventListener('cut', e => e.preventDefault());
+  </script>
+
+</body>
+</html>
